@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Conectando · Faceless Panel</title>
+<link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+<main>
+<h1>Conectando con el panel…</h1>
+<p class="suave" id="estado">Volviendo a Faceless Panel.</p>
+<p id="manual" hidden>Si no avanza, este navegador no alcanza al panel (¿estás fuera de la red de
+la casa?). Abre esta página desde un equipo que vea <code>faceless.local</code> y vuelve a conectar
+desde Ajustes.</p>
+</main>
+<script>
+  // TikTok exige un redirect https; el panel vive en la red local. Esta pagina solo reenvia la
+  // respuesta de TikTok (code, state, error) a un destino fijo: no es un redireccionador abierto,
+  // no guarda nada y no muestra el codigo.
+  (function () {
+    var DESTINO = "http://faceless.local/oauth/tiktok/callback";
+    var entrada = new URLSearchParams(location.search);
+    var salida = new URLSearchParams();
+    ["code", "state", "scopes", "error", "error_description"].forEach(function (k) {
+      if (entrada.has(k)) salida.set(k, entrada.get(k));
+    });
+    if (!salida.has("state")) {
+      document.getElementById("estado").textContent = "Esta página solo se usa al conectar TikTok desde el panel.";
+      return;
+    }
+    history.replaceState(null, "", location.pathname); // saca el codigo de la barra y del historial
+    setTimeout(function () { document.getElementById("manual").hidden = false; }, 4000);
+    location.replace(DESTINO + "?" + salida.toString());
+  })();
+</script>
+</body>
+</html>
