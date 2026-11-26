@@ -11,16 +11,15 @@
 <main>
 <h1>Conectando con el panel…</h1>
 <p class="suave" id="estado">Volviendo a Faceless Panel.</p>
-<p id="manual" hidden>Si no avanza, este navegador no alcanza al panel (¿estás fuera de la red de
-la casa?). Abre esta página desde un equipo que vea <code>faceless.local</code> y vuelve a conectar
-desde Ajustes.</p>
+<p id="manual" hidden>Si no avanza, este navegador no está en el Mac donde corre el panel. Conecta
+TikTok desde Ajustes en ese Mac.</p>
 </main>
 <script>
   // TikTok exige un redirect https; el panel vive en la red local. Esta pagina solo reenvia la
   // respuesta de TikTok (code, state, error) a un destino fijo: no es un redireccionador abierto,
   // no guarda nada y no muestra el codigo.
   (function () {
-    var DESTINO = "http://faceless.local/oauth/tiktok/callback";
+    var DESTINO = "http://127.0.0.1:47321/oauth/tiktok/callback";
     var entrada = new URLSearchParams(location.search);
     var salida = new URLSearchParams();
     ["code", "state", "scopes", "error", "error_description"].forEach(function (k) {
